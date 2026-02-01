@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Proposal 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Brush Script MT', 'Segoe Script', 'Lucida Handwriting', cursive;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffc3d5 25%, #ffffff 50%, #ffc3d5 75%, #ff6b9d 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            text-align: center;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: clamp(2rem, 8vw, 4.5rem);
+            font-weight: bold;
+            font-style: italic;
+            color: #c71585;
+            text-shadow: 0 0 20px rgba(255, 105, 180, 0.8),
+                         0 0 40px rgba(255, 105, 180, 0.5);
+            margin-bottom: 50px;
+            animation: pulse 2s ease-in-out infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 20px 50px;
+            font-size: clamp(1.2rem, 4vw, 2rem);
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: inherit;
+            letter-spacing: 1px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, #ff1493, #ff69b4);
+            color: white;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% {
+                box-shadow: 0 10px 30px rgba(255, 20, 147, 0.5),
+                            0 0 40px rgba(255, 105, 180, 0.8);
+            }
+            50% {
+                box-shadow: 0 10px 40px rgba(255, 20, 147, 0.8),
+                            0 0 60px rgba(255, 105, 180, 1);
+            }
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+        }
+
+        #noBtn {
+            background: #d3d3d3;
+            color: #666;
+            position: absolute;
+            transition: all 0.3s ease-in-out;
+        }
+
+        #noBtn:hover {
+            background: #c0c0c0;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .fade-out {
+            animation: fadeOut 1s forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+        }
+
+        /* Falling elements */
+        .falling-element {
+            position: fixed;
+            top: -50px;
+            font-size: 30px;
+            animation: fall linear forwards;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Envelope animation */
+        .envelope-container {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            z-index: 20;
+            animation: popIn 1s ease-out forwards;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: translate(-50%, -50%) scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+            60% {
+                transform: translate(-50%, -50%) scale(1.2) rotate(10deg);
+            }
+            100% {
+                transform: translate(-50%, -50%) scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .envelope {
+            width: clamp(250px, 80vw, 400px);
+            height: clamp(180px, 60vw, 280px);
+            position: relative;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+        }
+
+        .envelope-flap {
+            width: 0;
+            height: 0;
+            border-left: clamp(125px, 40vw, 200px) solid transparent;
+            border-right: clamp(125px, 40vw, 200px) solid transparent;
+            border-top: clamp(120px, 40vw, 180px) solid #ff69b4;
+            position: absolute;
+            top: 0;
+            left: 0;
+            transform-origin: top center;
+            transition: transform 1.5s ease;
+            z-index: 2;
+        }
+
+        .envelope-flap.open {
+            transform: rotateX(180deg);
+        }
+
+        .envelope-body {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffe4e9, #ffffff);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter {
+            position: absolute;
+            width: 90%;
+            background: white;
+            padding: 30px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, 100%);
+            transition: transform 1.5s ease 1.5s;
+            text-align: center;
+        }
+
+        .letter.slide-up {
+            transform: translate(-50%, -50%);
+        }
+
+        .letter h2 {
+            font-size: clamp(1.5rem, 6vw, 3rem);
+            font-weight: bold;
+            font-style: italic;
+            color: #ff1493;
+            text-shadow: 0 0 10px rgba(255, 20, 147, 0.5);
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1); }
+            75% { transform: scale(1.05); }
+        }
+
+        /* Background hearts decoration */
+        .bg-heart {
+            position: fixed;
+            font-size: 40px;
+            opacity: 0.1;
+            animation: float 20s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-50px) rotate(10deg); }
+        }
+
+        @media (max-width: 600px) {
+            .buttons {
+                gap: 20px;
+            }
+            
+            button {
+                padding: 15px 35px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background decorative hearts -->
+    <div class="bg-heart" style="top: 10%; left: 10%;">💕</div>
+    <div class="bg-heart" style="top: 20%; right: 15%; animation-delay: 2s;">❤️</div>
+    <div class="bg-heart" style="bottom: 15%; left: 20%; animation-delay: 4s;">💖</div>
+    <div class="bg-heart" style="bottom: 25%; right: 10%; animation-delay: 6s;">🌹</div>
+    <div class="bg-heart" style="top: 50%; left: 5%; animation-delay: 3s;">💝</div>
+    <div class="bg-heart" style="top: 60%; right: 8%; animation-delay: 5s;">💗</div>
+
+    <div class="container" id="mainContent">
+        <h1>PRISCYY WILL YOU BE MY VALENTINE?</h1>
+        <div class="buttons">
+            <button id="yesBtn">YES BABY</button>
+            <button id="noBtn">NO</button>
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const mainContent = document.getElementById('mainContent');
+
+        // Random position for NO button
+        function moveNoButton() {
+            const maxX = window.innerWidth - noBtn.offsetWidth - 20;
+            const maxY = window.innerHeight - noBtn.offsetHeight - 20;
+            
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        }
+
+        // Initialize NO button position
+        moveNoButton();
+
+        // NO button evasion
+        noBtn.addEventListener('mouseenter', moveNoButton);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveNoButton();
+        });
+
+        // YES button celebration
+        yesBtn.addEventListener('click', () => {
+            // Fade out main content
+            mainContent.classList.add('fade-out');
+            
+            // Start falling animation
+            setTimeout(() => {
+                mainContent.classList.add('hidden');
+                startFallingAnimation();
+            }, 1000);
+
+            // Show envelope after 2 seconds
+            setTimeout(showEnvelope, 2000);
+        });
+
+        // Falling hearts, roses, and flowers
+        function startFallingAnimation() {
+            const symbols = ['❤️', '💕', '🌹', '💖', '💝', '💗', '🌸', '🌺', '🏵️', '💐'];
+            const interval = setInterval(() => {
+                createFallingElement(symbols);
+            }, 200);
+
+            // Stop after 10 seconds
+            setTimeout(() => clearInterval(interval), 10000);
+        }
+
+        function createFallingElement(symbols) {
+            const element = document.createElement('div');
+            element.className = 'falling-element';
+            element.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            element.style.fontSize = (Math.random() * 20 + 20) + 'px';
+            
+            document.body.appendChild(element);
+            
+            setTimeout(() => element.remove(), 6000);
+        }
+
+        // Envelope animation
+        function showEnvelope() {
+            const envelopeHTML = `
+                <div class="envelope-container">
+                    <div class="envelope">
+                        <div class="envelope-flap" id="flap"></div>
+                        <div class="envelope-body">
+                            <div class="letter" id="letter">
+                                <h2>I LOVE YOUU BABIEEEEE!!!</h2>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            document.body.insertAdjacentHTML('beforeend', envelopeHTML);
+            
+            // Open envelope after 1.5 seconds
+            setTimeout(() => {
+                document.getElementById('flap').classList.add('open');
+                
+                // Slide up letter after flap opens
+                setTimeout(() => {
+                    document.getElementById('letter').classList.add('slide-up');
+                }, 1500);
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
